@@ -1,187 +1,222 @@
 # dFC Tutorial
 
-A **beginner-friendly** hands-on project for learning **dynamic functional connectivity (dFC)** analysis.
+Hands-on project for **dynamic functional connectivity (dFC)** analysis.
 
-You will go from brain time-series data → brain “states” → a simple age × behavior result, using three Jupyter notebooks.
+Pipeline: brain time series → connectivity states → fractional occupancy (FO) → age × behavior.
 
-Works on **Windows, macOS, and Linux**.
+Works on Windows, macOS, and Linux.
 
 ---
 
-## What is this?
-
-Resting-state fMRI can be turned into a time series of connectivity patterns.  
-Those patterns often fall into a few recurring **states**.  
-This tutorial teaches one common pipeline:
+## What you will do
 
 1. Build windowed connectivity over time  
 2. Cluster windows into states (k-means)  
-3. Measure how often each person is in each state (**fractional occupancy**, FO)  
+3. Measure how often each person is in each state (FO)  
 4. Test whether FO relates to behavior differently in younger vs older adults (LMM)
 
-### The result you should recover
+### Result this pack is built to recover
 
-> **Older adults show a behavioral cost (worse accuracy / slower RT) when they spend more time in the young-adult–dominant brain state (State 4).**
+> Older adults show a behavioral cost (worse accuracy / slower RT) when they spend more time in the young-adult–dominant brain state (State 4).
 
-Numbers will not match a published paper table bit-for-bit.  
-The **story** above is what the pack is built to teach.
+Numbers will not match a published paper table bit-for-bit. The **story** above is the teaching target.
 
 ---
 
-## What you need
+## Requirements
 
 | Thing | Notes |
 |--------|--------|
-| Computer | Windows / macOS / Linux |
-| Python | 3.10 or newer |
-| R | Any recent R, with `Rscript` available in the terminal |
-| Disk space | About **3 GB** free |
-| Memory | **8 GB** RAM minimum (**16 GB** is more comfortable) |
-| Time | First full run: roughly **10–25 minutes** |
+| OS | Windows / macOS / Linux |
+| PyCharm | Recent PyCharm (Community or Professional) |
+| Python | 3.10+ installed on the machine (PyCharm will use it as the base interpreter) |
+| R | Recent R, with `Rscript` on PATH (needed for notebook 03) |
+| Disk | ~3 GB free |
+| RAM | 8 GB minimum (16 GB more comfortable) |
+| Time | Full run ~10–25 minutes |
+
+Official PyCharm docs (interpreter setup):  
+https://www.jetbrains.com/help/pycharm/creating-virtual-environment.html
 
 ---
 
-## Setup (first time only)
+## Setup
 
-### 1. Get the project
+### 1. Download the project
+
+1. Open https://github.com/Paradeluxe/dfc-tutorial  
+2. Click the green **Code** button  
+3. Click **Download ZIP**  
+4. Unzip the file (folder name may be `dfc-tutorial-main`)  
+5. Optional: rename the folder to `dfc-tutorial`  
+
+You do not need Git.
+
+### 2. Open the folder in PyCharm
+
+1. Start PyCharm  
+2. **File → Open**  
+3. Select the unzipped folder (the one that contains `requirements.txt` and `01_data.ipynb`)  
+4. Trust the project if asked  
+
+### 3. Create the Python environment and install packages
+
+This project includes `requirements.txt`. Prefer the automatic path from current PyCharm help:
+
+#### Recommended (uses `requirements.txt`)
+
+When you open the folder, if no interpreter is set, PyCharm may show a banner/suggestion:
+
+1. Click **Create a virtual environment using requirements.txt**  
+2. Keep the suggested options, or set:  
+   - **Base interpreter**: Python 3.10+  
+   - **Location**: default project `.venv` is fine  
+3. Click **OK**  
+
+PyCharm creates the environment and installs the packages listed in `requirements.txt`.
+
+#### Manual (if the banner does not appear)
+
+Per [Configure a virtualenv environment](https://www.jetbrains.com/help/pycharm/creating-virtual-environment.html):
+
+1. Open settings:  
+   - Windows / Linux: **Ctrl+Alt+S** → **Python | Interpreter**  
+   - macOS: **PyCharm | Settings** → **Python | Interpreter**  
+   - Or click the **Python Interpreter** selector on the status bar → **Interpreter Settings**  
+2. Click **Add Interpreter** → **Add Local Interpreter…**  
+3. Select **Virtualenv**  
+4. Choose a **base interpreter** (Python 3.10+)  
+5. Set **Location** (empty folder; default `.venv` under the project is fine)  
+6. Leave **Inherit packages from base interpreter** unchecked unless you know you need it  
+7. Click **OK**  
+8. Install packages from `requirements.txt`:  
+   - Open the **Python Packages** tool window, or  
+   - In the PyCharm **Terminal**, with this project interpreter active:
 
 ```bash
-git clone https://github.com/Paradeluxe/dfc-tutorial.git
-cd dfc-tutorial
+pip install -r requirements.txt
 ```
 
-Or download the ZIP from GitHub and unzip it, then open a terminal **inside** the `dfc-tutorial` folder.
+### 4. Install R packages (once per machine)
 
-### 2. Install Python packages
-
-```bash
-python -m venv .venv
-```
-
-Activate the environment:
-
-```bash
-# Windows (PowerShell or cmd)
-.venv\Scripts\activate
-
-# macOS / Linux
-source .venv/bin/activate
-```
-
-Then:
-
-```bash
-python -m pip install -U pip
-python -m pip install -r requirements.txt
-```
-
-### 3. Install R packages
+Notebook 03 calls `Rscript`. In a system terminal (or PyCharm Terminal if `Rscript` is on PATH):
 
 ```bash
 Rscript scripts/install_r_deps.R
 ```
 
-If that fails, open R and run:
+Or in R:
 
 ```r
 install.packages(c("nlme", "MuMIn"), repos = "https://cloud.r-project.org")
 ```
 
-(`nlme` is required. `MuMIn` is optional.)
+`nlme` is required; `MuMIn` is optional.
 
-### 4. Start Jupyter
+Check:
 
 ```bash
-jupyter notebook
+Rscript -e "library(nlme); cat('ok\n')"
 ```
 
-Keep the terminal working directory inside `dfc-tutorial`.
-
 ---
 
-## How to run the analysis
+## Run the analysis
 
-Open and run the notebooks **in this order**, top to bottom:
+In PyCharm, open and run the notebooks **in order**:
 
-| Order | File | What it does | Time (approx.) |
-|------:|------|----------------|----------------|
+| Order | File | Role | Time (approx.) |
+|------:|------|------|----------------|
 | 1 | `01_data.ipynb` | Load data, screen subjects/ROIs | 1–3 min |
-| 2 | `02_dfc_cluster.ipynb` | Windowed FC + clustering into states | **5–15 min** |
+| 2 | `02_dfc_cluster.ipynb` | Windowed FC + state clustering | 5–15 min |
 | 3 | `03_stats_fig.ipynb` | Stats + figures | 2–5 min |
 
-**Important**
+For each notebook:
 
-- Do **not** skip notebooks.  
-- Notebook 02 can look “stuck” while it computes — that is normal. Wait.  
-- After a successful run, figures appear under:  
-  `output/derived/figures/`
+1. Open the `.ipynb` file  
+2. If asked for a kernel / interpreter, select the project virtualenv you just created  
+3. Run all cells top to bottom (**Run All**, or Shift+Enter cell by cell)  
 
----
+Notes:
 
-## What “success” looks like
-
-After all three notebooks finish, you should roughly see:
-
-- **69** participants in the analysis  
-- **156** brain ROIs kept  
-- **K = 4** states  
-- State 4 is more common in younger than older adults  
-- A significant FO_S4 × age effect on behavior (ER and RT)  
-- Three main figures: Fig1 (behavior), Fig2 (state maps), Fig3 (FO × age slopes)
-
-More detail: [START_HERE.md](START_HERE.md)
+- Do not skip notebooks  
+- Notebook 02 may look idle while computing — wait  
+- Figures go to `output/derived/figures/`  
+- The opened project root must be the folder that contains `rs_fmri/` and `behav/`
 
 ---
 
-## Project map (simple)
+## Expected checkpoints
+
+After a clean run:
+
+- 69 participants  
+- 156 ROIs  
+- K = 4 states  
+- State 4 more common in younger than older adults  
+- FO_S4 × age significant for ER and RT  
+- Figures: Fig1 (behavior), Fig2 (centroids), Fig3 (FO × age)
+
+Details: [START_HERE.md](START_HERE.md)
+
+---
+
+## Layout
 
 ```text
 dfc-tutorial/
-  README.md                 ← you are here
-  START_HERE.md             ← fuller checklist
+  README.md
+  START_HERE.md
+  requirements.txt
   01_data.ipynb
   02_dfc_cluster.ipynb
   03_stats_fig.ipynb
-  rs_fmri/                  ← brain time series (sub-001.mat …)
-  behav/                    ← behavior table
-  scripts/                  ← R helpers
-  output/derived/           ← created when you run
+  rs_fmri/                  # sub-001.mat …
+  behav/
+  scripts/
+  output/derived/           # created when you run
 ```
 
 ---
 
-## Common problems
+## Troubleshooting
 
-| Problem | What to try |
-|---------|-------------|
-| `Cannot find pack root` | Open Jupyter from inside the `dfc-tutorial` folder |
-| `Rscript not found` | Install R and make sure `Rscript` works in a new terminal |
-| `Need kneed` / missing Python package | Activate `.venv`, then `pip install -r requirements.txt` again |
-| Notebook 02 is very slow | Normal. Close other heavy apps and wait |
-| Paths with `E:/...` errors | Update/clone this repo version (paths are portable now) |
-
----
-
-## About the data (please read)
-
-- This pack uses **teaching / privacy-processed synthetic data**.  
-- IDs look like `sub-001`, `sub-002`, …  
-- **Do not** treat them as real identifiable research participants.  
-- Details: [COPY_MANIFEST.md](COPY_MANIFEST.md)
+| Problem | Try |
+|---------|-----|
+| No interpreter / packages missing | Status bar **Python Interpreter** selector → set the project `.venv`, then install `requirements.txt` again |
+| Banner never appeared | Use the manual virtualenv steps above |
+| `Cannot find pack root` | **File → Open** the folder that directly contains `rs_fmri/` and `behav/` |
+| Notebook kernel wrong | In the notebook toolbar, pick the project virtualenv |
+| `Rscript not found` | Install R; add R `bin` to system PATH; restart PyCharm |
+| Notebook 02 slow | Expected; wait 5–15 minutes |
+| Invalid environment warning | Base Python path is wrong or unsupported — install Python 3.10+ and recreate the virtualenv |
 
 ---
 
-## More documentation
+## Data note
 
-| File | For |
-|------|-----|
-| [START_HERE.md](START_HERE.md) | Full setup + expected checks |
-| [NOTEBOOKS_README.md](NOTEBOOKS_README.md) | Method details for each notebook |
-| [COPY_MANIFEST.md](COPY_MANIFEST.md) | What is shared and privacy notes |
+This pack uses **teaching / privacy-processed synthetic data** (`sub-001`, …).  
+Do not treat IDs as identifiable research participants.  
+See [COPY_MANIFEST.md](COPY_MANIFEST.md).
+
+---
+
+## More docs
+
+| File | Content |
+|------|---------|
+| [START_HERE.md](START_HERE.md) | Full setup checklist |
+| [NOTEBOOKS_README.md](NOTEBOOKS_README.md) | Method detail per notebook |
+| [COPY_MANIFEST.md](COPY_MANIFEST.md) | Privacy / share notes |
+
+PyCharm help:
+
+- [Configure a virtualenv environment](https://www.jetbrains.com/help/pycharm/creating-virtual-environment.html)  
+- [Configure a Python interpreter](https://www.jetbrains.com/help/pycharm/configuring-python-interpreter.html)
 
 ---
 
 ## License / use
 
 For coursework and methods training.  
-If you use this in teaching, a link to this repository is appreciated.
+A link to this repository is appreciated if you use it in teaching.

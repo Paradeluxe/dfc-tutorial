@@ -1,0 +1,167 @@
+Name,Network,Note,Abbr
+Precentral_L,Sensorimotor network,,SMN
+Precentral_R,Sensorimotor network,,SMN
+Frontal_Sup_2_L,Executive control network (ECN),,ECN
+Frontal_Sup_2_R,Executive control network (ECN),,ECN
+Frontal_Mid_2_L,Executive control network (ECN),,ECN
+Frontal_Mid_2_R,Executive control network (ECN),,ECN
+Frontal_Inf_Oper_L,Ventral attention network (VAN),,VAN
+Frontal_Inf_Oper_R,Ventral attention network (VAN),,VAN
+Frontal_Inf_Tri_L,Language network,,LAN
+Frontal_Inf_Tri_R,Language network,,LAN
+Frontal_Inf_Orb_2_L,Default mode network (DMN),,DMN
+Frontal_Inf_Orb_2_R,Default mode network (DMN),,DMN
+Rolandic_Oper_L,Auditory network,,AudN
+Rolandic_Oper_R,Auditory network,,AudN
+Supp_Motor_Area_L,Sensorimotor network,,SMN
+Supp_Motor_Area_R,Sensorimotor network,,SMN
+Olfactory_L,Limbic/paralimbic network,,LPN
+Olfactory_R,Limbic/paralimbic network,,LPN
+Frontal_Sup_Medial_L,Language network,,LAN
+Frontal_Sup_Medial_R,Language network,,LAN
+Frontal_Med_Orb_L,Executive control network (ECN),,ECN
+Frontal_Med_Orb_R,Executive control network (ECN),,ECN
+Rectus_L,Limbic/paralimbic network,,LPN
+Rectus_R,Limbic/paralimbic network,,LPN
+OFCmed_L,Default mode network (DMN),Limbic/paralimbic network,DMN
+OFCmed_R,Default mode network (DMN),Limbic/paralimbic network,DMN
+OFCant_L,Limbic/paralimbic network,,LPN
+OFCant_R,Limbic/paralimbic network,,LPN
+OFCpost_L,Limbic/paralimbic network,,LPN
+OFCpost_R,Limbic/paralimbic network,,LPN
+OFClat_L,Limbic/paralimbic network,,LPN
+OFClat_R,Limbic/paralimbic network,,LPN
+Insula_L,Salience network (SN),,SN
+Insula_R,Salience network (SN),,SN
+Cingulate_Mid_L,Salience network (SN),,SN
+Cingulate_Mid_R,Salience network (SN),,SN
+Cingulate_Post_L,Default mode network (DMN),,DMN
+Cingulate_Post_R,Default mode network (DMN),,DMN
+Hippocampus_L,Limbic/paralimbic network,,LPN
+Hippocampus_R,Limbic/paralimbic network,,LPN
+ParaHippocampal_L,Limbic/paralimbic network,,LPN
+ParaHippocampal_R,Limbic/paralimbic network,,LPN
+Amygdala_L,Limbic/paralimbic network,,LPN
+Amygdala_R,Limbic/paralimbic network,,LPN
+Calcarine_L,Visual network,,VN
+Calcarine_R,Visual network,,VN
+Cuneus_L,Visual network,,VN
+Cuneus_R,Visual network,,VN
+Lingual_L,Visual network,,VN
+Lingual_R,Visual network,,VN
+Occipital_Sup_L,Visual network,,VN
+Occipital_Sup_R,Visual network,,VN
+Occipital_Mid_L,Visual network,,VN
+Occipital_Mid_R,Visual network,,VN
+Occipital_Inf_L,Visual network,,VN
+Occipital_Inf_R,Visual network,,VN
+Fusiform_L,Visual network,,VN
+Fusiform_R,Visual network,,VN
+Postcentral_L,Sensorimotor network,,SMN
+Postcentral_R,Sensorimotor network,,SMN
+Parietal_Sup_L,Dorsal attention network (DAN),,DAN
+Parietal_Sup_R,Dorsal attention network (DAN),,DAN
+Parietal_Inf_L,Dorsal attention network (DAN),,DAN
+Parietal_Inf_R,Dorsal attention network (DAN),,DAN
+SupraMarginal_L,Ventral attention network (VAN),,VAN
+SupraMarginal_R,Ventral attention network (VAN),,VAN
+Angular_L,Language network,,LAN
+Angular_R,Language network,,LAN
+Precuneus_L,Default mode network (DMN),,DMN
+Precuneus_R,Default mode network (DMN),,DMN
+Paracentral_Lobule_L,Sensorimotor network,,SMN
+Paracentral_Lobule_R,Sensorimotor network,,SMN
+Caudate_L,Basal ganglia (BG),,BG
+Caudate_R,Basal ganglia (BG),,BG
+Putamen_L,Basal ganglia (BG),,BG
+Putamen_R,Basal ganglia (BG),,BG
+Pallidum_L,Basal ganglia (BG),,BG
+Pallidum_R,Basal ganglia (BG),,BG
+Heschl_L,Auditory network,,AudN
+Heschl_R,Auditory network,,AudN
+Temporal_Sup_L,Language network,Limbic/paralimbic network,LAN
+Temporal_Sup_R,Language network,Limbic/paralimbic network,LAN
+Temporal_Pole_Sup_L,Limbic/paralimbic network,,LPN
+Temporal_Pole_Sup_R,Limbic/paralimbic network,,LPN
+Temporal_Mid_L,Language network,Limbic/paralimbic network,LAN
+Temporal_Mid_R,Language network,Limbic/paralimbic network,LAN
+Temporal_Pole_Mid_L,Limbic/paralimbic network,,LPN
+Temporal_Pole_Mid_R,Limbic/paralimbic network,,LPN
+Temporal_Inf_L,Language network,,LAN
+Temporal_Inf_R,Language network,,LAN
+Cerebellum_Crus1_L,Cerebellum,,Cb
+Cerebellum_Crus1_R,Cerebellum,,Cb
+Cerebellum_Crus2_L,Cerebellum,,Cb
+Cerebellum_Crus2_R,Cerebellum,,Cb
+Cerebellum_3_L,Cerebellum,,Cb
+Cerebellum_3_R,Cerebellum,,Cb
+Cerebellum_4_5_L,Cerebellum,,Cb
+Cerebellum_4_5_R,Cerebellum,,Cb
+Cerebellum_6_L,Cerebellum,,Cb
+Cerebellum_6_R,Cerebellum,,Cb
+Cerebellum_7b_L,Cerebellum,,Cb
+Cerebellum_7b_R,Cerebellum,,Cb
+Cerebellum_8_L,Cerebellum,,Cb
+Cerebellum_8_R,Cerebellum,,Cb
+Cerebellum_9_L,Cerebellum,,Cb
+Cerebellum_9_R,Cerebellum,,Cb
+Cerebellum_10_L,Cerebellum,,Cb
+Cerebellum_10_R,Cerebellum,,Cb
+Vermis_1_2,Cerebellum,,Cb
+Vermis_3,Cerebellum,,Cb
+Vermis_4_5,Cerebellum,,Cb
+Vermis_6,Cerebellum,,Cb
+Vermis_7,Cerebellum,,Cb
+Vermis_8,Cerebellum,,Cb
+Vermis_9,Cerebellum,,Cb
+Vermis_10,Cerebellum,,Cb
+Thal_AV_L,Thalamus,,Thal
+Thal_AV_R,Thalamus,,Thal
+Thal_LP_L,Thalamus,,Thal
+Thal_LP_R,Thalamus,,Thal
+Thal_VA_L,Thalamus,,Thal
+Thal_VA_R,Thalamus,,Thal
+Thal_VL_L,Thalamus,,Thal
+Thal_VL_R,Thalamus,,Thal
+Thal_VPL_L,Thalamus,,Thal
+Thal_VPL_R,Thalamus,,Thal
+Thal_IL_L,Thalamus,,Thal
+Thal_IL_R,Thalamus,,Thal
+Thal_Re_L,Thalamus,,Thal
+Thal_Re_R,Thalamus,,Thal
+Thal_MDm_L,Thalamus,,Thal
+Thal_MDm_R,Thalamus,,Thal
+Thal_MDl_L,Thalamus,,Thal
+Thal_MDl_R,Thalamus,,Thal
+Thal_LGN_L,Thalamus,,Thal
+Thal_LGN_R,Thalamus,,Thal
+Thal_MGN_L,Thalamus,,Thal
+Thal_MGN_R,Thalamus,,Thal
+Thal_PuI_L,Thalamus,,Thal
+Thal_PuI_R,Thalamus,,Thal
+Thal_PuM_L,Thalamus,,Thal
+Thal_PuM_R,Thalamus,,Thal
+Thal_PuA_L,Thalamus,,Thal
+Thal_PuA_R,Thalamus,,Thal
+Thal_PuL_L,Thalamus,,Thal
+Thal_PuL_R,Thalamus,,Thal
+ACC_sub_L,Default mode network (DMN),,DMN
+ACC_sub_R,Default mode network (DMN),,DMN
+ACC_pre_L,Default mode network (DMN),,DMN
+ACC_pre_R,Default mode network (DMN),,DMN
+ACC_sup_L,Salience network (SN),,SN
+ACC_sup_R,Salience network (SN),,SN
+N_Acc_L,Basal ganglia (BG),,BG
+N_Acc_R,Basal ganglia (BG),,BG
+VTA_L,Brainstem,,BS
+VTA_R,Brainstem,,BS
+SN_pc_L,Brainstem,,BS
+SN_pc_R,Brainstem,,BS
+SN_pr_L,Brainstem,,BS
+SN_pr_R,Brainstem,,BS
+Red_N_L,Brainstem,,BS
+Red_N_R,Brainstem,,BS
+LC_L,Brainstem,,BS
+LC_R,Brainstem,,BS
+Raphe_D,Brainstem,,BS
+Raphe_M,Brainstem,,BS

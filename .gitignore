@@ -1,0 +1,25 @@
+# Local / IDE
+.venv/
+venv/
+.idea/
+.vscode/
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Heavy recomputable products (run notebooks 01–03)
+output/
+*.npy
+
+# Local locks / env noise
+uv.lock
+.python-version
+
+# Never commit private desense tooling if copied here by mistake
+_private_dfc_desense/
+**/id_map*
+**/mat_affine*
+**/privacy_*_meta.json
+**/mats_before*/

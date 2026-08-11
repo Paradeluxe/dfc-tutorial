@@ -161,6 +161,14 @@ Details: [START_HERE.md](START_HERE.md)
 
 ---
 
+## Workshop slides
+
+Image-based deck (method overview):
+
+- [`slides/dFC_workshop_method_images.pptx`](slides/dFC_workshop_method_images.pptx)
+
+---
+
 ## Layout
 
 ```text
@@ -168,6 +176,7 @@ dfc-tutorial/
   README.md
   START_HERE.md
   requirements.txt
+  slides/                   # workshop PPT (image version)
   01_data.ipynb
   02_dfc_cluster.ipynb
   03_stats_fig.ipynb

@@ -6,9 +6,6 @@ Pipeline: brain time series → connectivity states → fractional occupancy (FO
 
 Works on Windows, macOS, and Linux.
 
-[![Download ZIP](https://img.shields.io/badge/Download-ZIP-0A66C2?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Paradeluxe/dfc-tutorial/archive/refs/heads/main.zip)
-[![Slides](https://img.shields.io/badge/Slides-PPTX-C43E1C?style=for-the-badge&logo=microsoftpowerpoint&logoColor=white)](https://github.com/Paradeluxe/dfc-tutorial/raw/main/slides/dFC_workshop_method_images.pptx)
-
 - [Download ZIP](https://github.com/Paradeluxe/dfc-tutorial/archive/refs/heads/main.zip) — full project pack  
 - [Slides (PPTX)](https://github.com/Paradeluxe/dfc-tutorial/raw/main/slides/dFC_workshop_method_images.pptx) — workshop method deck (image version)
 
@@ -50,7 +47,7 @@ https://www.jetbrains.com/help/pycharm/creating-virtual-environment.html
 
 ### 1. Download the project
 
-Use the **Download ZIP** button at the top of this page, or:
+Use the **Download ZIP** link at the top of this page, or:
 
 1. Open https://github.com/Paradeluxe/dfc-tutorial  
 2. Click the green **Code** button  
@@ -60,7 +57,7 @@ Use the **Download ZIP** button at the top of this page, or:
 
 You do not need Git.
 
-Workshop slides (optional): use the **Slides** button at the top, or open `slides/dFC_workshop_method_images.pptx` after unzip.
+Workshop slides (optional): use the **Slides** link at the top, or open `slides/dFC_workshop_method_images.pptx` after unzip.
 
 ### 2. Open the folder in PyCharm
 

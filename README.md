@@ -7,7 +7,7 @@ Pipeline: brain time series → connectivity states → fractional occupancy (FO
 Works on Windows, macOS, and Linux.
 
 - [Download ZIP](https://github.com/Paradeluxe/dfc-tutorial/archive/refs/heads/main.zip) — full project pack  
-- [Slides (PPTX)](https://github.com/Paradeluxe/dfc-tutorial/raw/main/slides/dFC_workshop_method_images.pptx) — workshop method deck (image version)
+- [Slides (PPTX)](https://github.com/Paradeluxe/dfc-tutorial/releases/download/slides-v1/dFC_workshop_method_images.pptx) — workshop method deck (image version)
 
 ---
 

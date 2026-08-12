@@ -23,16 +23,22 @@ Numbers will not bit-match a manuscript table; the **scientific story** should.
 
 ### Python packages
 
+Preferred: open this folder in **PyCharm** and create a virtualenv from `requirements.txt`
+(see `README.md`).
+
+CLI alternative:
+
 ```bash
 python -m venv .venv
 # Windows: .venv\Scripts\activate
 # macOS/Linux: source .venv/bin/activate
 python -m pip install -U pip
 python -m pip install -r requirements.txt
-python -m ipykernel install --user --name=dfc-tutorial --display-name="Python (dfc-tutorial)"
 ```
 
 Or with conda: `conda env create -f environment.yml && conda activate dfc-tutorial`
+
+Notebook UI is handled by PyCharm (no jupyter packages in `requirements.txt`).
 
 ### R packages (required for notebook 03)
 
